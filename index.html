@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rover Replay • Route inspector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1><span>◈</span> Rover Replay</h1>
+    <div class="tools"><button id="reset">Demo</button><label class="file">Open CSV<input type="file" accept=".csv" id="file"></label></div>
+  </header>
+  <div class="strip"><small id="source">SYNTHETIC ROUTE</small><small>LOCAL XY · METRES</small></div>
+  <div id="error" role="alert"></div>
+  <section>
+    <div class="map">
+      <svg viewBox="0 0 800 500" role="img" aria-label="XY route with stop markers and current rover position">
+        <defs>
+          <pattern id="tiles" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M0 40V0H40" stroke="#284052" fill="none"/>
+            <circle r="2" fill="#4a6378"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="500" fill="url(#tiles)"/>
+        <polyline id="route" fill="none" stroke="#687f96" stroke-dasharray="6 6" stroke-width="3"/>
+        <polyline id="trail" fill="none" stroke="#67e5c6" stroke-width="5" stroke-linejoin="round"/>
+        <g id="markers"></g>
+        <g id="rover">
+          <circle r="26" fill="#73e4c8" opacity=".2"/>
+          <path d="M18 0L-13 -11L-7 0L-13 11Z" fill="#fff" stroke="#0a1721" stroke-width="3"/>
+        </g>
+      </svg>
+      <div class="strip"><small><span>━</span> Travelled　┄ Remaining</small><small class="stop">● Dwell ≥ 2 s</small></div>
+    </div>
+    <aside>
+      <small>PATH LENGTH</small><b id="distance"></b>
+      <small>SEGMENT SPEED</small><b id="speed"></b>
+      <small>POSITION (X, Y)</small><b id="position"></b>
+      <small>JUMP TO STOP</small><div id="stops"></div>
+    </aside>
+  </section>
+  <footer>
+    <button id="play">Play</button>
+    <input id="time" type="range" aria-label="Track time" step="any">
+    <output id="clock"></output>
+    <select aria-label="Playback rate" id="rate">
+      <option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </footer>
+  <p>Choose a local CSV with the header <code>time_s,x_m,y_m</code>. No coordinates leave this page.</p>
+</main>
+<script src="track.js"></script><script src="demo.js"></script><script src="view.js"></script>
+</body>
+</html>

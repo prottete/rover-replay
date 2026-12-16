@@ -1,0 +1,35 @@
+:root { color-scheme: dark; font: 16px system-ui; background: #08131e; color: #eef5fb; }
+* { box-sizing: border-box; }
+main { width: min(1120px, 95%); margin: 3vh auto; }
+header, .strip, .tools, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h1 { font-size: clamp(20px, 4vw, 36px); letter-spacing: -.05em; }
+span { color: #67e5c6; }
+small, output { font: bold 12px ui-monospace, monospace; letter-spacing: .05em; color: #aec3d5; }
+.stop, #error { color: #ffc174; }
+.strip { padding: 16px 8px; }
+button, .file, select { display: inline-block; cursor: pointer; font: 600 14px system-ui; padding: 11px 15px;
+  border: 1px solid #355168; background: #1d3448; color: white; border-radius: 10px; }
+button:hover, .file:hover { background: #35516a; }
+.file, #play { background: #67e5c6; color: #071d25; position: relative; }
+.file:focus-within { outline: 2px solid white; }
+#file { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+section { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 16px; }
+.map, aside, footer { border: 1px solid #263d51; border-radius: 16px; background: #101f2e; overflow: hidden; }
+.map .strip { padding-inline: 18px; }
+svg { width: 100%; display: block; }
+aside { padding: 22px; }
+b { display: block; font-size: 23px; font-variant-numeric: tabular-nums; padding: 6px 0 20px; overflow-wrap: anywhere; }
+#stops { max-height: 200px; overflow: auto; margin-top: 10px; color: #aec3d5; }
+#stops button { width: 100%; margin-bottom: 7px; text-align: left; color: #ffc174; }
+footer { padding: 16px; margin-top: 16px; }
+#time { flex: 1; min-width: 32px; accent-color: #67e5c6; }
+p { color: #a7bfce; font-size: 14px; }
+@media(max-width: 760px) {
+  section { grid-template-columns: 1fr; }
+  footer { flex-wrap: wrap; padding: 10px; gap: 6px; }
+  header { flex-wrap: wrap; }
+  small, output { font-size: 10px; }
+  button, .file, select { padding: 9px; }
+  aside { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: baseline; }
+  b { font-size: 17px; padding-bottom: 9px; }
+}
